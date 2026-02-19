@@ -1,4 +1,4 @@
-# dummyapi
+# synthetic-api
 
 A declarative mock backend CLI for frontend developers.
 
@@ -14,7 +14,7 @@ You define API routes in JSON, then run a local or cloud-hosted mock API with:
 
 ```bash
 mkdir my-mock-api && cd my-mock-api
-npx dummyapi init
+npx synthetic-api init
 npm install
 npm run start
 ```
@@ -25,7 +25,7 @@ Then call:
 - `GET http://localhost:4010/__routes`
 
 `init` scaffolds:
-- `dummyapi.config.json`
+- `synthetic-api.config.json`
 - `fixtures/users.json`
 - deploy files: `Dockerfile`, `.dockerignore`, `render.yaml`, `railway.json`, `Procfile`
 - `package.json` scripts: `start`, `dev`, `validate`, `start:cloud`, `help`
@@ -40,30 +40,30 @@ Behavior:
 Run without installing:
 
 ```bash
-npx dummyapi --help
+npx synthetic-api --help
 ```
 
 Install in a project:
 
 ```bash
-npm i dummyapi
-npx dummyapi init
+npm i synthetic-api
+npx synthetic-api init
 ```
 
 Install globally:
 
 ```bash
-npm i -g dummyapi
-dummyapi --help
+npm i -g synthetic-api
+synthetic-api --help
 ```
 
 ## CLI
 
 ```bash
-dummyapi init [--config dummyapi.config.json] [--force]
-dummyapi dev [--config dummyapi.config.json] [--port 4010] [--watch true|false]
-dummyapi validate [--config dummyapi.config.json]
-dummyapi tunnel [--port 4010] [--provider auto|cloudflared|ngrok]
+synthetic-api init [--config synthetic-api.config.json] [--force]
+synthetic-api dev [--config synthetic-api.config.json] [--port 4010] [--watch true|false]
+synthetic-api validate [--config synthetic-api.config.json]
+synthetic-api tunnel [--port 4010] [--provider auto|cloudflared|ngrok]
 ```
 
 Port resolution order for `dev`:

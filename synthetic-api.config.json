@@ -39,7 +39,7 @@
       "response": {
         "status": 200,
         "body": {
-          "name": "dummyapi",
+          "name": "synthetic-api",
           "message": "Welcome. Your mock API is running.",
           "docs": [
             "GET /health",

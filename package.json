@@ -1,22 +1,22 @@
 {
-  "name": "dummyapi",
+  "name": "synthetic-api",
   "version": "0.1.0",
   "description": "Declarative mock API server for frontend development",
   "author": "Mubharaq",
-  "homepage": "https://github.com/mubharaq/dummyapi#readme",
+  "homepage": "https://github.com/mubharaq/synthetic-api#readme",
   "bugs": {
-    "url": "https://github.com/mubharaq/dummyapi/issues"
+    "url": "https://github.com/mubharaq/synthetic-api/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mubharaq/dummyapi.git"
+    "url": "git+https://github.com/mubharaq/synthetic-api.git"
   },
   "engines": {
     "node": ">=18.18"
   },
   "type": "module",
   "bin": {
-    "dummyapi": "./bin/dummyapi.mjs"
+    "synthetic-api": "./bin/synthetic-api.mjs"
   },
   "files": [
     "bin",
@@ -25,16 +25,17 @@
     "LICENSE"
   ],
   "scripts": {
-    "cli": "node ./bin/dummyapi.mjs",
-    "help": "node ./bin/dummyapi.mjs --help",
-    "start": "node ./bin/dummyapi.mjs dev --config ./dummyapi.config.json --port 4010",
-    "start:cloud": "node ./bin/dummyapi.mjs dev --config ./dummyapi.config.json --watch false",
-    "dev": "node ./bin/dummyapi.mjs dev --config ./dummyapi.config.json --port 4010",
-    "validate": "node ./bin/dummyapi.mjs validate --config ./dummyapi.config.json",
+    "cli": "node ./bin/synthetic-api.mjs",
+    "help": "node ./bin/synthetic-api.mjs --help",
+    "start": "node ./bin/synthetic-api.mjs dev --config ./synthetic-api.config.json --port 4010",
+    "start:cloud": "node ./bin/synthetic-api.mjs dev --config ./synthetic-api.config.json --watch false",
+    "dev": "node ./bin/synthetic-api.mjs dev --config ./synthetic-api.config.json --port 4010",
+    "validate": "node ./bin/synthetic-api.mjs validate --config ./synthetic-api.config.json",
     "test": "node --test",
     "prepublishOnly": "npm test && npm run validate"
   },
   "keywords": [
+    "api",
     "mock-api",
     "frontend",
     "dummy-backend",

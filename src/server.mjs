@@ -45,7 +45,7 @@ export async function startServer({ configPath, port = 4010, watchConfig = true 
   await new Promise((resolve) => server.listen(port, resolve));
   const address = server.address();
   const activePort = typeof address === "object" && address ? address.port : port;
-  console.log(`dummyapi running at http://localhost:${activePort}`);
+  console.log(`synthetic-api running at http://localhost:${activePort}`);
 
   let watcher;
   if (watchConfig) {
@@ -186,7 +186,7 @@ function handleSystemRoute(method, pathname, runtime, res) {
   if (method === "GET" && pathname === "/health") {
     sendJson(res, 200, {
       status: "ok",
-      service: "dummyapi",
+      service: "synthetic-api",
       timestamp: new Date().toISOString()
     });
     return true;

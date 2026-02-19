@@ -4,7 +4,7 @@ import { mkdir, writeFile, access, readFile } from "node:fs/promises";
 
 const require = createRequire(import.meta.url);
 const selfPackageJson = require("../package.json");
-const TOOL_PACKAGE_NAME = "dummyapi";
+const TOOL_PACKAGE_NAME = "synthetic-api";
 const TOOL_PACKAGE_VERSION = `^${selfPackageJson.version}`;
 
 const SAMPLE_CONFIG = {
@@ -29,7 +29,7 @@ const SAMPLE_CONFIG = {
       response: {
         status: 200,
         body: {
-          name: "dummyapi",
+          name: "synthetic-api",
           message: "Welcome. Your mock API is running.",
           docs: [
             "GET /health",
@@ -126,7 +126,7 @@ const SAMPLE_USERS = Array.from({ length: 30 }, (_, index) => ({
   email: `user${index + 1}@example.com`
 }));
 
-export async function initializeProject({ cwd = process.cwd(), force = false, configFile = "dummyapi.config.json" }) {
+export async function initializeProject({ cwd = process.cwd(), force = false, configFile = "synthetic-api.config.json" }) {
   const configPath = path.resolve(cwd, configFile);
   const fixturesDir = path.resolve(cwd, "fixtures");
   const usersPath = path.resolve(fixturesDir, "users.json");
@@ -168,7 +168,7 @@ export async function initializeProject({ cwd = process.cwd(), force = false, co
 }
 
 function buildDeployFiles(cwd) {
-  const serviceName = sanitizeServiceName(path.basename(cwd) || "dummyapi-service");
+  const serviceName = sanitizeServiceName(path.basename(cwd) || "synthetic-api-service");
 
   return [
     {
@@ -244,7 +244,7 @@ async function upsertPackageJson({ packagePath, cwd, force, configFile }) {
   if (!pkg) {
     created = true;
     pkg = {
-      name: sanitizePackageName(path.basename(cwd) || "dummyapi-project"),
+      name: sanitizePackageName(path.basename(cwd) || "synthetic-api-project"),
       version: "1.0.0",
       private: true
     };
@@ -253,11 +253,11 @@ async function upsertPackageJson({ packagePath, cwd, force, configFile }) {
   let changed = false;
   pkg.scripts = pkg.scripts || {};
 
-  changed = ensureField(pkg.scripts, "start", `dummyapi dev --config ${scriptConfig} --port 4010`, force) || changed;
-  changed = ensureField(pkg.scripts, "dev", `dummyapi dev --config ${scriptConfig} --port 4010`, force) || changed;
-  changed = ensureField(pkg.scripts, "validate", `dummyapi validate --config ${scriptConfig}`, force) || changed;
-  changed = ensureField(pkg.scripts, "start:cloud", `dummyapi dev --config ${scriptConfig} --watch false`, force) || changed;
-  changed = ensureField(pkg.scripts, "help", "dummyapi --help", force) || changed;
+  changed = ensureField(pkg.scripts, "start", `synthetic-api dev --config ${scriptConfig} --port 4010`, force) || changed;
+  changed = ensureField(pkg.scripts, "dev", `synthetic-api dev --config ${scriptConfig} --port 4010`, force) || changed;
+  changed = ensureField(pkg.scripts, "validate", `synthetic-api validate --config ${scriptConfig}`, force) || changed;
+  changed = ensureField(pkg.scripts, "start:cloud", `synthetic-api dev --config ${scriptConfig} --watch false`, force) || changed;
+  changed = ensureField(pkg.scripts, "help", "synthetic-api --help", force) || changed;
 
   let installHint = false;
   if (pkg.name !== TOOL_PACKAGE_NAME) {
@@ -290,8 +290,8 @@ function ensureField(target, key, value, force) {
 }
 
 function normalizeScriptConfigPath(configFile) {
-  if (!configFile || configFile === "dummyapi.config.json") {
-    return "./dummyapi.config.json";
+  if (!configFile || configFile === "synthetic-api.config.json") {
+    return "./synthetic-api.config.json";
   }
 
   return configFile;
@@ -321,7 +321,7 @@ function sanitizePackageName(value) {
     .replace(/^-+/, "")
     .replace(/-+$/, "")
     .slice(0, 214)
-    || "dummyapi-project";
+    || "synthetic-api-project";
 }
 
 function sanitizeServiceName(value) {
@@ -330,7 +330,7 @@ function sanitizeServiceName(value) {
     .replace(/[^a-z0-9-]/g, "-")
     .replace(/^-+/, "")
     .replace(/-+$/, "")
-    || "dummyapi-service";
+    || "synthetic-api-service";
 }
 
 function formatJson(input) {

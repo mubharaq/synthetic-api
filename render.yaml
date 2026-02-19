@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: dummyapi
+    name: synthetic-api
     env: node
     plan: free
     buildCommand: npm install --omit=dev

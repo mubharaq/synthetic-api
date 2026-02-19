@@ -29,14 +29,14 @@ export async function runCli(argv) {
       printHelp();
       return;
     default:
-      throw new Error(`Unknown command '${command}'. Run 'dummyapi help'.`);
+      throw new Error(`Unknown command '${command}'. Run 'synthetic-api help'.`);
   }
 }
 
 async function commandInit(args) {
   const parsed = parseArgs(args);
   const force = Boolean(parsed.flags.force);
-  const configFile = typeof parsed.flags.config === "string" ? parsed.flags.config : "dummyapi.config.json";
+  const configFile = typeof parsed.flags.config === "string" ? parsed.flags.config : "synthetic-api.config.json";
   const result = await initializeProject({
     cwd: process.cwd(),
     force,
@@ -60,7 +60,7 @@ async function commandInit(args) {
   }
 
   if (result.installHint) {
-    console.log("Next step: run npm install to install dummyapi dependency.");
+    console.log("Next step: run npm install to install synthetic-api dependency.");
   }
 }
 
@@ -106,7 +106,7 @@ function resolveConfigPath(value) {
     return value;
   }
 
-  return "dummyapi.config.json";
+  return "synthetic-api.config.json";
 }
 
 function parseInteger(value, fallback) {
@@ -155,13 +155,13 @@ function parseArgs(args) {
 
 function printHelp() {
   const lines = [
-    "dummyapi - declarative mock API server",
+    "synthetic-api - declarative mock API server",
     "",
     "Usage:",
-    "  dummyapi init [--config dummyapi.config.json] [--force]",
-    "  dummyapi dev [--config dummyapi.config.json] [--port 4010] [--watch true|false]",
-    "  dummyapi validate [--config dummyapi.config.json]",
-    "  dummyapi tunnel [--port 4010] [--provider auto|cloudflared|ngrok]",
+    "  synthetic-api init [--config synthetic-api.config.json] [--force]",
+    "  synthetic-api dev [--config synthetic-api.config.json] [--port 4010] [--watch true|false]",
+    "  synthetic-api validate [--config synthetic-api.config.json]",
+    "  synthetic-api tunnel [--port 4010] [--provider auto|cloudflared|ngrok]",
     "",
     "Notes:",
     "  - Define routes declaratively in a JSON config file.",

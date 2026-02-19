@@ -4,7 +4,7 @@ import path from "node:path";
 import { Readable } from "node:stream";
 import { createRuntime, handleRequest } from "../src/server.mjs";
 
-const configPath = path.resolve(process.cwd(), "dummyapi.config.json");
+const configPath = path.resolve(process.cwd(), "synthetic-api.config.json");
 
 async function buildRuntime() {
   return createRuntime(configPath);
@@ -65,7 +65,7 @@ test("serves a friendly root route", async () => {
   });
 
   assert.equal(response.status, 200);
-  assert.equal(response.body.name, "dummyapi");
+  assert.equal(response.body.name, "synthetic-api");
   assert.equal(typeof response.body.message, "string");
   assert.equal(Array.isArray(response.body.docs), true);
 });
@@ -79,7 +79,7 @@ test("serves health endpoint", async () => {
 
   assert.equal(response.status, 200);
   assert.equal(response.body.status, "ok");
-  assert.equal(response.body.service, "dummyapi");
+  assert.equal(response.body.service, "synthetic-api");
   assert.equal(typeof response.body.timestamp, "string");
 });
 
