@@ -1,0 +1,2 @@
+# Publish scope is primarily controlled by package.json "files".
+# This file prevents npm from falling back to .gitignore rules.

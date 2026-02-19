@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: dummyapi
+    env: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm run start:cloud
+    envVars:
+      - key: NODE_VERSION
+        value: 20
